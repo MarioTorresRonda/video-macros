@@ -91,7 +91,9 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
     if ( videoMerge && videoMerge.length > 0 != null ) {
         const videoFormattedArray = videoMerge.map( ( merge => getVideFormattedById( merge.videoID  ) ) );
         const format = nameFormatList.find( format => format.name == videoFormattedArray[0].format );
-        formatThumbnailObj = {...formatThumbnailObject( format, videoFormattedArray, { isCom: COM } )};
+        if ( format && format.thumbnail ) {
+            formatThumbnailObj = {...formatThumbnailObject( format, videoFormattedArray, { isCom: COM } )};
+        }
     }
 
     return <>

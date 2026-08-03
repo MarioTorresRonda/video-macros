@@ -71,8 +71,7 @@ export function formatThumbnailText( text, fieldList, format, variables ) {
 export function count( fieldsList, index ) {
     const minCount = minValue( fieldsList, index );
     const maxCount = maxValue( fieldsList, index )
-
-    return minCount != maxCount ? `#${minCount}-${maxCount}` : `#${minCount}`;
+    return minCount != maxCount ? `${minCount}-${maxCount}` : `#${minCount}`;
 }
 
 export function textArray( fieldsList, indexArray ) {
@@ -87,7 +86,17 @@ export function imageURL( fieldsList, url, index ) {
 export function minValue( fieldsList, index ) {
     let min = Number.POSITIVE_INFINITY;
     fieldsList.forEach(fields => {
-        min = min > fields[index] ? fields[index] : min;
+        const text = fields[index];
+        let num = 0;
+        if ( typeof text === 'string' && text.indexOf("-") != -1 )  {
+            const num1 = Number( text.substr( 0, text.indexOf("-") ) );
+            const num2 = Number( text.substr( text.indexOf("-") + 1, text.length - ( text.indexOf("-") + 1 ) ) );
+            num = num1 > num2 ? num2 : num1;
+
+        }else{
+            num  = text;
+        }
+        min = min > num ? num : min;
     });
     return min;
 }
@@ -95,7 +104,17 @@ export function minValue( fieldsList, index ) {
 export function maxValue( fieldsList, index ) {
     let max = Number.NEGATIVE_INFINITY;
     fieldsList.forEach(fields => {
-        max = max < fields[index] ? fields[index] : max;
+        const text = fields[index];
+        let num = 0;
+        if ( typeof text === 'string' && text.indexOf("-") != -1 )  {
+            const num1 = Number( text.substr( 0, text.indexOf("-") ) );
+            const num2 = Number( text.substr( text.indexOf("-") + 1, text.length - ( text.indexOf("-") + 1 ) ) );
+            num = num1 > num2 ? num1 : num2;
+
+        }else{
+            num  = text;
+        }
+        max = max < num ? num : max;
     });
     return max;
 }

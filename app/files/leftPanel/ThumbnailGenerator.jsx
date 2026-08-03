@@ -62,10 +62,10 @@ export const canvasTextOrientation = {
     leftTop:  { textAlign: "left", textBaseline : "top" },
     leftMiddle: { textAlign: "left", textBaseline : "middle" },
     leftBottom: { textAlign: "left", textBaseline : "bottom" },
-    centerTop: { textAlign: "center", textBaseline : "Top" },
+    centerTop: { textAlign: "center", textBaseline : "top" },
     centerMiddle: { textAlign: "center", textBaseline : "middle" },
     centerBottom: { textAlign: "center", textBaseline : "bottom" },
-    rightTop: { textAlign: "right", textBaseline : "bottom" },
+    rightTop: { textAlign: "right", textBaseline : "top" },
     rightMiddle: { textAlign: "right", textBaseline : "middle" },
     rightBottom: { textAlign: "right", textBaseline : "bottom" },
 }

@@ -44,12 +44,12 @@ export async function GET(request) {
     const id = maxIdResult[0]["max(id)"] ? Number( maxIdResult[0]["max(id)"] ) + 1 : 0;
     console.log( "next id is: " + id);
     newFileName = `${newFileName}›${encodeBase62(id)}`;
-    
-    const response = await videoApiPromise( dirPath, newFileName, files );
-    
     const query = `INSERT INTO videos (id, format, fields, fullName) VALUES ( '${id}', '', '[]', '${newFileName}.mkv' )`
     await db.exec(query)
     console.log( "Inserted video data: " + query);
+    
+    const response = await videoApiPromise( dirPath, newFileName, files );
+    
 
     for (let index = 0; index < files.length; index++) {
       const file = files[index];

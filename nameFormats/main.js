@@ -85,6 +85,32 @@ const Scrapborn = {
     ]
 }
 
+const YaSido = {
+    name: "YaSido",
+    fields: [
+        { type: types.createDate, length: 8, width: 0 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.block, char: " YaSido ", width: 20 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.text, length: 70, width: 67 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.block, char: " #", width: 2 },
+        { type: types.count, width: 4 },
+        { type: types.block, char: " | ", width: 1 },
+    ],
+    thumbnail: {
+        bg: "images\\YaSido.jpg",
+        texts: [ 
+            canvasFieldsText( { x: 0, y: 30, orientation: canvasTextOrientation.leftTop }, [2], 150),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 120 ),
+            canvasFieldsText( { x: 1920-220, y: 30, orientation: canvasTextOrientation.rightTop }, [6], 120),
+            canvasCountText( { x: 1920-30, y: 30, orientation: canvasTextOrientation.rightTop }, 7, 120 ),
+            canvasSimpleText( { x: 1920-50, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, "Programando", 120 )
+        ],
+        videoTexts: []
+    }
+}
+
 const lol = {
     name: "League of Legends",
     fields: [
@@ -92,7 +118,7 @@ const lol = {
         { type: types.block, char: " | " },
         { type: types.text, length: 3, width: 5 },
         { type: types.block, char: " | " },
-        { type: types.select, options: [ "Normal", "SoloQ", "FlexQ", "ARAM", "ARAM CHAOS", "Arena", "Arena 3v3", "SCRIM" ], width: 15 },
+        { type: types.select, options: [ "Normal", "SoloQ", "FlexQ", "Ranked5s",  "ARAM", "ARAM CHAOS", "Arena", "Arena 3v3", "SCRIM" ], width: 15 },
         { type: types.block, char: " | " },
         { type: types.text, length: 12, width: 15 },
         { type: types.block, char: " " },
@@ -141,6 +167,31 @@ const minecraftSmpMarte= {
         { type: types.count, width: 2 },
         { type: types.block, char: " | ", width: 1 },
     ]
+}
+
+const minecraftSkyblockHypixel= {
+    name: "Skyblock Hypixel",
+    fields: [
+        { type: types.createDate, length: 8, width: 0 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.block, char: " Skyblock Hypixel", width: 30 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.text, length: 80, width: 60 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.block, char: " #", width: 2 },
+        { type: types.count, width: 4 },
+        { type: types.block, char: " | ", width: 1 },
+    ],
+    thumbnail: {
+        bg: "images\\HypixelSkyblock.webp",
+        texts: [ 
+            canvasFieldsText( { x: 0, y: 30, orientation: canvasTextOrientation.leftTop }, [2], 150),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 120 ) ,
+            canvasFieldsText( { x: 1920-490, y: 30, orientation: canvasTextOrientation.rightTop }, [6], 120),
+            canvasCountText( { x: 1920-30, y: 30, orientation: canvasTextOrientation.rightTop }, 7, 120 )
+        ],
+        videoTexts: []
+    }
 }
 
 const minecraftCobblemon = {
@@ -193,7 +244,18 @@ const megabonk = {
         { type: types.block, char: " #", width: 2 },
         { type: types.count, width: 4 },
         { type: types.block, char: " | ", width: 1 },
-    ]
+    ],
+    thumbnail: {
+        bg: "images\\megabonk-pc-steam-wallpaper-2.jpg",
+        texts: [
+            canvasFieldsText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, [2], 150),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 90 ),
+            canvasFieldsText( { x: 1920-250, y: 30, orientation: canvasTextOrientation.rightTop }, [6], 120),
+            canvasCountText( { x: 1920-30, y: 30, orientation: canvasTextOrientation.rightTop }, 7, 120 )
+        ],
+        videoTexts: []
+    }
+    
 }
 
 const brotato = {
@@ -305,7 +367,17 @@ const darkestDungeon = {
         { type: types.text, length: 6, width: 6 },
         { type: types.block, char: " | ", width: 1 },
         { type: types.text, length: 69, width: 53 },
-    ]
+    ],
+    thumbnail: {
+        bg: "images\\21darkestdungeonb.webp",
+        texts: [
+            canvasFieldsText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, [1], 150),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 90 ),
+            canvasFieldsText( { x: 1920-300, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, [5], 120),
+            canvasCountText( { x: 1920-30, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, 6, 120 )
+        ],
+        videoTexts: []
+    }
 }
 
 const mierdiJuegosMultijugador = {
@@ -314,7 +386,7 @@ const mierdiJuegosMultijugador = {
         { type: types.createDate, length: 8, width: 0 },
         { type: types.block, char: " Juegos Random Multijugador ", width: 40 },
         { type: types.block, char: " | ", width: 1 },
-        { type: types.select, options: [ "Supper Battle Golf" ], width: 20 },
+        { type: types.select, options: [ "Supper Battle Golf", "Barony" ], width: 20 },
         { type: types.block, char: " | ", width: 1 },
         { type: types.text, length: 69, width: 48 },
     ]
@@ -328,8 +400,10 @@ export const nameFormatList = [
     portfolio,
     future0,
     Scrapborn,
+    YaSido,
     lol,
     minecraftSmpMarte,
+    minecraftSkyblockHypixel,
     minecraftCobblemon,
     wizardWithAGun,
     megabonk,
