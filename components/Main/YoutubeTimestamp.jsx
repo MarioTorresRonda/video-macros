@@ -32,7 +32,7 @@ export default function YoutubeTimestamp() {
 
 
 	return (<>
-		<div className="absolute top-2 left-32">
+		<div className="absolute top-2 left-77">
 			<button
 					className="bg-blue-900 px-4 focus:border-blue-700 border-blue-800 outline-none text-white rounded-lg border-2 transition-colors duration-100 border-solid "
 					onClick={() => { dialog.current.showModal() }}

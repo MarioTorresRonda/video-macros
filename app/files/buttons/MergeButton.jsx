@@ -1,5 +1,5 @@
 import PrettyButton from "@/components/Commons/PrettyButton";
-import {  mergeVideo } from "@/http/video";
+import { mergeVideo } from "@/http/videoServer";
 import Text from "@/nameFormats/components/Text";
 import { toFileNamePath } from "@/nameFormats/main";
 import { OptionContext } from "@/store/option-context";
@@ -13,7 +13,7 @@ export default function MergeButton( { selectedVideos, toUpload } ) {
 
     async function mergeVideos() {
         const params = {
-            dirPath : mainFolder,
+            dirPath : uploadFolder,
             newFileName: toFileNamePath(newFileName),
             uploadUrl : uploadFolder,
             files : selectedVideos,

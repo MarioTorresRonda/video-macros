@@ -2,6 +2,7 @@ import { fromFileNamePath } from "@/nameFormats/main";
 import { encodeBase62 } from "@/util/base62";
 import { openDB, readDB } from "@/util/sqliteUtils";
 import { NextResponse } from "next/server";
+import path from "path";
 const fs = require('fs');
 
 export async function GET(request) {
@@ -39,10 +40,10 @@ export async function GET(request) {
     console.log( "Inserted video data: " + query);
 
     try{
-        console.log( `Renaming files: ${dirPath + "\\" + oldFileName} to ${dirPath}\\${fileName} ${ com ? `AND ${dirPath + "\\" + oldFileNameCOM} to ${dirPath}\\${fileNameCOM} ` : "" }.  ` )
-        fs.renameSync(dirPath + "\\" + oldFileName,  `${dirPath}\\${fileName}`);
+        console.log( `Renaming files: ${path.join(dirPath, oldFileName) } to ${path.join(dirPath, fileName)} ${ com ? `AND ${path.join(dirPath, oldFileNameCOM)} to ${path.join(dirPath, fileNameCOM)} ` : "" }.  ` )
+        fs.renameSync(path.join(dirPath, oldFileName),  path.join(dirPath, fileName));
         if ( com ) {
-            fs.renameSync(dirPath + "\\" + oldFileNameCOM,  `${dirPath}\\${fileNameCOM}`);
+            fs.renameSync( path.join(dirPath, oldFileNameCOM), path.join(dirPath, fileNameCOM));
         }
     }catch(e) {
         return NextResponse.json(e, { status: 422 });

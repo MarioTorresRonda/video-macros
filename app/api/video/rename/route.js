@@ -62,7 +62,7 @@ export async function GET(request) {
     }
 
     try{
-        fs.renameSync(dirPath + "\\" + oldFileName,  `${dirPath}\\${newFileName}`);
+        fs.renameSync( path.join(dirPath, oldFileName), `${path.join(dirPath, newFileName) }`);
     }catch(e) {
         return NextResponse.json(e, { status: 422 });
     }

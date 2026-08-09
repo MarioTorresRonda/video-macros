@@ -25,7 +25,7 @@ export async function GET(request) {
     }
 
     try{
-        fs.renameSync(dirPath + "\\" + fileName, newDirPath + "\\" + fileName);
+        fs.renameSync( path.join( dirPath, fileName ), path.join( newDirPath, fileName ) );
     }catch(e) {
         return NextResponse.json(e, { status: 422 });
     }

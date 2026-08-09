@@ -5,6 +5,7 @@ const { promisify } = require('util');
 const execAsync = promisify(exec);
 
 import { NextResponse } from "next/server";
+import path from "path";
 
 
 export async function GET(request) {
@@ -26,6 +27,6 @@ export async function GET(request) {
 }
 
 async function commandFFProbe( dirPath, fileName ) {
-    const { stdout } = await execAsync(`ffprobe -v error -print_format json -show_format "${dirPath}\\${fileName}"`);
+    const { stdout } = await execAsync(`ffprobe -v error -print_format json -show_format "${ path.join( dirPath, fileName ) }"`);
     return JSON.parse( stdout );
 }

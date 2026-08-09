@@ -4,12 +4,15 @@ import {join} from "path";
 
 export async function GET(request) {
 	const searchParams = request.nextUrl.searchParams;
-	const videoPath = searchParams.get("videoPath");
+	const path = searchParams.get("path");
+	const videoName = searchParams.get("videoName");
 	const range = request.headers.get("range");
 
+	const videoPath = join( path, videoName ).trim();
+	console.log( videoPath )
   
 	try {
-    const stats = statSync(videoPath);
+    	const stats = statSync( join( path, videoName ) );
 		const fileSize = stats.size;
     
     if (!range) {

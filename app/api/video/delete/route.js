@@ -22,12 +22,12 @@ export async function GET(request) {
     let com = searchParams.get('com');
 
     try{
-        fs.rmSync(dirPath + "\\" + fileName);
+        fs.rmSync( path.join( dirPath, fileName ) );
         if ( com == 1 ) {
             const fileNameSplit = fileName.split(".");
             const file = fileNameSplit.slice(0, fileNameSplit.length - 1 ).join("."); 
             const type = fileNameSplit[ fileNameSplit.length - 1 ]; 
-            fs.rmSync(dirPath + "\\" + file+"_COM."+type);
+            fs.rmSync( path.join( dirPath, file+"_COM."+type ));
         }
     }catch(e) {
         return NextResponse.json(e, { status: 422 });

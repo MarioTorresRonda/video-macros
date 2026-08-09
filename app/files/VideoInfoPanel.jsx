@@ -114,7 +114,7 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
                         </PrettyButton>
                     </div>
 
-                    <DisplayVideo className="w-full" url={ (toUpload ? uploadFolder : mainFolder) +"\\"+selectedVideos[0] } />
+                    <DisplayVideo className="w-full" path={(toUpload ? uploadFolder : mainFolder)} videoName={selectedVideos[0]} />
                     
                     <DisplayName 
                         toUpload={toUpload} 

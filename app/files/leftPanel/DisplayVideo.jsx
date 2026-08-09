@@ -3,19 +3,21 @@ import { displayVideo } from "@/http/video";
 import { toFileNamePath } from "@/nameFormats/main";
 import { useEffect, useRef } from "react";
 
-export default function DisplayVideo( { url, ...props } ) {
+export default function DisplayVideo( { path, videoName, ...props } ) {
 
     const videoRef = useRef(null)
 
     useEffect(() => {
         if( videoRef.current ) {
-            videoRef.current.src = `/api/video/display?videoPath=${encodeURIComponent( url )}`;
+            videoRef.current.src = `/api/video/display?path=${encodeURIComponent(path)}&videoName=${encodeURIComponent(videoName )}`;
         }
-    }, [url, videoRef])
+    }, [path,videoName, videoRef])
     
-    if ( url == "" ) {
+    if ( videoName == "" ) {
         return <div> Select video </div>
     }
 
-    return <video ref={videoRef} controls {...props}/>
+    return <video controls {...props}>
+        <source ref={videoRef}  src="" type="video/mp4" />
+    </video>
 }

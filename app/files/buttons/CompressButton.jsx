@@ -1,5 +1,5 @@
 import PrettyButton from "@/components/Commons/PrettyButton";
-import { compressVideo } from "@/http/video";
+import { compressVideo } from "@/http/videoServer";
 import { OptionContext } from "@/store/option-context";
 import { useContext } from "react";
 
