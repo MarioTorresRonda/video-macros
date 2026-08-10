@@ -53,8 +53,7 @@ export async function GET(request) {
 
     for (let index = 0; index < files.length; index++) {
       const file = files[index];
-      const fileName = file.substr(0, file.lastIndexOf(".") );
-      const fileId = decodeBase62( fileName.substr( fileName.indexOf("›") + 1 ) );
+fi
       const query = `INSERT INTO merge ( mergeID, videoID ) VALUES ( '${id}', '${fileId}'  )`
       console.log( "Inserted merge data: " + query);
       await db.exec(query)

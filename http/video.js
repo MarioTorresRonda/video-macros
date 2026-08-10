@@ -42,24 +42,39 @@ export async function deleteVideo( params, body ) {
 }
 
 export async function infoVideo( params, body ) {
-    const resData = await apiCall( `/api/video/info?dirPath=${encodeURIComponent(params.mainFolder)}&fileName=${encodeURIComponent(params.fileName)}`, body);
+
+    const filesCount = params.files.length;
+    const filesParams = params.files.map( ( file, index) => `file${index}=${encodeURIComponent(file)}` ).join("&")
+    const resData = await apiCall( `/api/video/info?dirPath=${encodeURIComponent(params.mainFolder)}&filesCount=${encodeURIComponent(filesCount)}&${filesParams}`, body);
     return resData;
 }
 
 export async function fetchInfoVideos( params, body ) {
     const InfoVideos = {};
-
-    const mainVideos = params.mainVideos;
-    for (let index = 0; index < mainVideos.length; index++) {
-        const video = mainVideos[index];
-        InfoVideos[video] = (await infoVideo( { mainFolder : params.mainFolder, fileName: video }, body )).message.format;
-    }
+    const promises = [ ]
     
-    const uploadVideos = params.uploadVideos;
-        for (let index = 0; index < uploadVideos.length; index++) {
-        const video = uploadVideos[index];
-        InfoVideos[video] = (await infoVideo( { mainFolder : params.uploadFolder, fileName: video }, body )).message.format;
+    const mainVideos = params.mainVideos;
+    let videos = [...mainVideos]
+    while ( videos.length > 0 ) {
+        const tempVideos = videos.splice(0, 50);
+        promises.push( infoVideo( { mainFolder : params.mainFolder, files: tempVideos }, body ) );
     }
+
+    const uploadVideos = params.uploadVideos;
+    videos = [...uploadVideos]
+    while ( videos.length > 0 ) {
+        const tempVideos = videos.splice(0, 50);
+        promises.push( infoVideo( { mainFolder : params.uploadFolder, files: tempVideos }, body ) );
+    }
+
+    const responses = await Promise.all( promises );
+    responses.forEach( response => {
+        response.message.forEach( (video, index) => {
+            video = video.format;
+            let name = video.filename.substr( video.filename.lastIndexOf("/") + 1 );
+            InfoVideos[name] = video;            
+        });
+    } )
 
     return InfoVideos;
 }

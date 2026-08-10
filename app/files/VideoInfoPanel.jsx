@@ -96,6 +96,10 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
         }
     }
 
+    console.log( infoFiles, selectedVideos[0], infoFiles[selectedVideos[0]] )
+    
+
+
     return <>
         { selectedVideos.length > 0 &&
             <div className="w-1/2 fixed top-0 right-0 ">
@@ -150,6 +154,10 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
                             <MergeButton selectedVideos={selectedVideos} toUpload={toUpload} />
                         </div> }
                     </div>
+                    { videoMerge == null && 
+                        <div>
+                        </div> 
+                    }
                 </div>
             </div>
         }

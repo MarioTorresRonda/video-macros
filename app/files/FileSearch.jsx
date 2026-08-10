@@ -185,7 +185,6 @@ export default function FileSearch() {
     }, [videos, mainFolder, uploadFolder, setInfoBody])
 
 	const {InfoFetching, fetchedData: infoFiles, infoError, setFetchedData: setInfoVideos } = useFetch(fetchInfoVideos, infoBody, { message: [] }, []);
-
     let allVideos = [...videosUpload, ...videoNames];
     allVideos = allVideos.filter( fileName => {
         return fileName.toUpperCase().indexOf( localSearch.toUpperCase() ) != -1

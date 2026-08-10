@@ -12,8 +12,7 @@ export default function Server() {
     const dialog = useRef();
     const [body, setbody] = useState([])
     const { isFetching, fetchedData, error, setFetchedData } = useFetchTimer(readStatus, body, { status: false } , [], () => {}, 3000);
-    console.log( fetchedData, error )
-
+    
     return <>
         <div className="absolute top-2 left-2">
             <button

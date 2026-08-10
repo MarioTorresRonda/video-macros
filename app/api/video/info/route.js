@@ -17,16 +17,32 @@ export async function GET(request) {
         return NextResponse.json({ message : "dirPath invalid"  }, { status: 422 });
     }
 
-    let fileName = searchParams.get('fileName');
-    if ( !fileName ) {
-        return NextResponse.json({ message : "newFileName invalid"  }, { status: 422 });
+    const filesCount = searchParams.get('filesCount');
+    if ( !filesCount ) {
+        return NextResponse.json({ message : "filesCount invalid"  }, { status: 422 });
     }
 
-    const response = await commandFFProbe( dirPath, fileName )
+    let files = new Array(filesCount);
+    for (let index = 0; index < filesCount; index++) {
+      const file = searchParams.get(`file${index}`);
+      if ( !file ) {
+          return NextResponse.json({ message : `file ${index} invalid`  }, { status: 422 });
+      }
+      files[index] = file;
+    }
+
+    let response =  []
+    for (let i = 0; i < files.length; i++) {
+        const fileName = files[i];
+        response.push( commandFFProbe( dirPath, fileName ) );
+    }
+
+    response = await Promise.all( response )
+
     return NextResponse.json({ message : response }, { status: 200 });
 }
 
 async function commandFFProbe( dirPath, fileName ) {
-    const { stdout } = await execAsync(`ffprobe -v error -print_format json -show_format "${ path.join( dirPath, fileName ) }"`);
+    const { stdout } = await execAsync(`ffprobe -v error -select_streams a -show_entries stream=index -print_format json -show_format "${ path.join( dirPath, fileName ) }"`);
     return JSON.parse( stdout );
 }
