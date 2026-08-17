@@ -82,7 +82,17 @@ const Scrapborn = {
         { type: types.block, char: " #", width: 2 },
         { type: types.count, width: 4 },
         { type: types.block, char: " | ", width: 1 },
-    ]
+    ],
+    thumbnail: {
+        bg: "images\\Scrapborn.png",
+        texts: [ 
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 120 ),
+            canvasFieldsText( { x: 1920-350, y: 30, orientation: canvasTextOrientation.rightTop }, [6], 120),
+            canvasCountText( { x: 1920-30, y: 30, orientation: canvasTextOrientation.rightTop }, 7, 120 ),
+            canvasSimpleText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, "Programando", 120 )
+        ],
+        videoTexts: []
+    }
 }
 
 const YaSido = {

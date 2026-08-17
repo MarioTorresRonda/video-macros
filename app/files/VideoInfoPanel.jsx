@@ -5,7 +5,7 @@ import PrettyButton from "@/components/Commons/PrettyButton";
 import CompressButton from "./buttons/CompressButton";
 import MoveUploadButton from "./buttons/MoveUploadButton";
 import MergeButton from "./buttons/MergeButton";
-import ComButton from "./buttons/ComButton";
+import ComButton from "./ConfiguratePanel";
 import DeleteButton from "./buttons/DeleteButton";
 import SetIDButton from "./buttons/SetIDButton";
 import { fromFileNamePath, nameFormatList, toFileNamePath, toYoutubeName } from '@/nameFormats/main';
@@ -16,6 +16,7 @@ import ThumbnailGenerator from './leftPanel/ThumbnailGenerator';
 import { formatThumbnailObject } from '@/nameFormats/formatText';
 import VideoMergeInfo from './leftPanel/videoMergeInfo';
 import { renameVideo } from '@/http/video';
+import ConfiguratePanel from './ConfiguratePanel';
 
 export default function VideoInfoPanel( { body, setBody, setSelectedVideos, displayNameBody, setDisplayNameBody, handleSelectFormat, obtainFormatCount, selectedVideos, videosFormatted, videosCompressed, videosUpload, comVideos, mergeVideos, infoFiles, getVideFormattedById } ) {
 
@@ -96,9 +97,11 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
         }
     }
 
+    let infoVideo = null;
     console.log( infoFiles, selectedVideos[0], infoFiles[selectedVideos[0]] )
-    
-
+    if ( infoFiles && selectedVideos[0] ) {
+        infoVideo = infoFiles[selectedVideos[0]]
+    }
 
     return <>
         { selectedVideos.length > 0 &&
@@ -142,7 +145,6 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
                                 <SetIDButton selectedVideos={selectedVideos} formatted={formatted} toUpload={toUpload} com={com} handleVideoPathUpdate={handleVideoPathUpdate} />
                                 <CompressButton selectedVideos={selectedVideos} compressed={compressed} handleVideoPathUpdate={handleVideoPathUpdate} />
                                 <MoveUploadButton selectedVideos={selectedVideos} toUpload={toUpload} handleVideoPathUpdate={handleVideoPathUpdate} />
-                                <ComButton selectedVideos={selectedVideos} toUpload={toUpload} com={com} handleVideoPathUpdate={handleVideoPathUpdate} />
                             </>  }
                             <DeleteButton selectedVideos={selectedVideos} toUpload={toUpload} com={com} handleVideoPathUpdate={handleVideoPathUpdate} />
                             { videoMerge != null && <>
@@ -154,9 +156,8 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
                             <MergeButton selectedVideos={selectedVideos} toUpload={toUpload} />
                         </div> }
                     </div>
-                    { videoMerge == null && 
-                        <div>
-                        </div> 
+                    { infoVideo && 
+                        <ConfiguratePanel selectedVideos={selectedVideos} toUpload={toUpload} com={com} streams={ infoVideo?.streams } handleVideoPathUpdate={handleVideoPathUpdate}  />
                     }
                 </div>
             </div>

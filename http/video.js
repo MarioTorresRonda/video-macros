@@ -26,11 +26,6 @@ export async function moveVideo( params, body ) {
     return resData;
 }
 
-export async function comVideo( params, body ) {
-    const resData = await apiCall( `/api/video/com?dirPath=${encodeURIComponent(params.mainFolder)}&fileName=${encodeURIComponent(params.fileName)}`, body);
-    return resData;
-}
-
 export async function setIDVideo( params, body ) {
     const resData = await apiCall( `/api/video/setID?dirPath=${encodeURIComponent(params.mainFolder)}&fileName=${encodeURIComponent(params.fileName)}&com=${encodeURIComponent(params.com)}`, body);
     return resData;
@@ -70,7 +65,7 @@ export async function fetchInfoVideos( params, body ) {
     const responses = await Promise.all( promises );
     responses.forEach( response => {
         response.message.forEach( (video, index) => {
-            video = video.format;
+            video = { ...video.format, streams: video.streams };
             let name = video.filename.substr( video.filename.lastIndexOf("/") + 1 );
             InfoVideos[name] = video;            
         });
