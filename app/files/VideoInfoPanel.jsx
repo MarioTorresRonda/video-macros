@@ -10,13 +10,14 @@ import DeleteButton from "./buttons/DeleteButton";
 import SetIDButton from "./buttons/SetIDButton";
 import { fromFileNamePath, nameFormatList, toFileNamePath, toYoutubeName } from '@/nameFormats/main';
 import { OptionContext } from '@/store/option-context';
-import { decodeBase62 } from '@/util/base62';
+import { decodeBase62, extractIdFromVideo } from '@/util/base62';
 import { durationToTime } from '@/util/time';
 import ThumbnailGenerator from './leftPanel/ThumbnailGenerator';
 import { formatThumbnailObject } from '@/nameFormats/formatText';
 import VideoMergeInfo from './leftPanel/videoMergeInfo';
 import { renameVideo } from '@/http/video';
 import ConfiguratePanel from './ConfiguratePanel';
+import RemuxButton from './buttons/RemuxButton';
 
 export default function VideoInfoPanel( { body, setBody, setSelectedVideos, displayNameBody, setDisplayNameBody, handleSelectFormat, obtainFormatCount, selectedVideos, videosFormatted, videosCompressed, videosUpload, comVideos, mergeVideos, infoFiles, getVideFormattedById } ) {
 
@@ -36,7 +37,7 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
     
     const fileName = selectedVideos[0] ? selectedVideos[0] : "";
     const videoName = fileName.substr(0, fileName.lastIndexOf(".") );                            
-    const id = videoName.indexOf("›") == -1 ? null : decodeBase62( videoName.substr( videoName.indexOf("›") + 1 ) );
+    const id = extractIdFromVideo( videoName );
     const videoMerge = mergeVideos != null && Object.keys(mergeVideos).length > 0 && id != null ? mergeVideos[id] : null;
 
     if ( id != null && displayNameBody.id == null )  {
@@ -98,7 +99,6 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
     }
 
     let infoVideo = null;
-    console.log( infoFiles, selectedVideos[0], infoFiles[selectedVideos[0]] )
     if ( infoFiles && selectedVideos[0] ) {
         infoVideo = infoFiles[selectedVideos[0]]
     }
@@ -143,6 +143,7 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
                         <div className="flex flex-row gap-2 min-h-10 justify-start">
                             { videoMerge == null && <> 
                                 <SetIDButton selectedVideos={selectedVideos} formatted={formatted} toUpload={toUpload} com={com} handleVideoPathUpdate={handleVideoPathUpdate} />
+                                <RemuxButton selectedVideos={selectedVideos} isMp4={false} handleVideoPathUpdate={handleVideoPathUpdate} />
                                 <CompressButton selectedVideos={selectedVideos} compressed={compressed} handleVideoPathUpdate={handleVideoPathUpdate} />
                                 <MoveUploadButton selectedVideos={selectedVideos} toUpload={toUpload} handleVideoPathUpdate={handleVideoPathUpdate} />
                             </>  }

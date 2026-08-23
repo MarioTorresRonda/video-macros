@@ -1,5 +1,18 @@
-import { apiCall, blobCall } from "./main";
+import { apiCall} from "./main";
+
 const serverIP = "http://localhost:5000"
+
+
+export async function readStatus( params, body ) {
+    let resData = { status: false, compress: [], configure : [], merge : [] }
+    try{
+        resData = await apiCall( `${serverIP}/status` , body);
+    }catch(e) {
+
+    }
+
+    return resData;
+}
 
 export async function compressVideo( params, body ) {
     const resData = await apiCall( `${serverIP}/toCompress?dirPath=${encodeURIComponent(params.mainFolder)}&fileName=${encodeURIComponent(params.fileName)}`, body);
@@ -16,6 +29,11 @@ export async function mergeVideo( params, body ) {
 }
 
 export async function comVideo( params, body ) {
-    const resData = await apiCall( `${serverIP}/toConfigurate?dirPath=${encodeURIComponent(params.mainFolder)}&fileName=${encodeURIComponent(params.fileName)}&audioChannel=${encodeURIComponent(params.audioChannel)}`, body);
+    const resData = await apiCall( `${serverIP}/toConfigurate?dirPath=${encodeURIComponent(params.mainFolder)}&fileName=${encodeURIComponent(params.fileName)}&audioChannel=${encodeURIComponent(params.audioChannel)}&cam=${encodeURIComponent(params.cam)}`, body);
+    return resData;
+}
+
+export async function remuxVideo( params, body ) {
+    const resData = await apiCall( `${serverIP}/toRemux?dirPath=${encodeURIComponent(params.mainFolder)}&fileName=${encodeURIComponent(params.fileName)}`, body);
     return resData;
 }

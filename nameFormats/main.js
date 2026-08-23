@@ -150,7 +150,7 @@ const lol = {
     ],
     thumbnail: {
         bg: "https://img2.wikia.nocookie.net/__cb20141106230719/leagueoflegends/images/d/d3/Summoners_rift_platform.png",
-        bg: "images\\ARAM-Mayhem-Changes-LoL.jpg",
+        //bg: "images\\ARAM-Mayhem-Changes-LoL.jpg",
         texts: [ 
             canvasFieldsText( { x: 1920-30, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, [4], 150),
             canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 90 ),
@@ -390,6 +390,28 @@ const darkestDungeon = {
     }
 }
 
+const cryptMaster = {
+    name: "CryptMaster",
+    fields: [
+        { type: types.createDate, length: 8, width: 0 },
+        { type: types.block, char: " CryptMaster ", width: 23 },
+        { type: types.block, char: " #", width: 2 },
+        { type: types.count, width: 4 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.text, length: 75, width: 65 },
+    ],
+    thumbnail: {
+        bg: "images\\21darkestdungeonb.webp",
+        texts: [
+            canvasFieldsText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, [1], 150),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 90 ),
+            canvasFieldsText( { x: 1920-300, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, [5], 120),
+            canvasCountText( { x: 1920-30, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, 6, 120 )
+        ],
+        videoTexts: []
+    }
+}
+
 const mierdiJuegosMultijugador = {
     name: "MierdiJuegos Multijugador",
     fields: [
@@ -425,6 +447,7 @@ export const nameFormatList = [
     silksong,
     REPO,
     darkestDungeon,
+    cryptMaster,
     mierdiJuegosMultijugador
 ]
 
@@ -482,6 +505,9 @@ export function valuesFromFormat( format, fileName ) {
 
 
 export function toYoutubeName( fileName ) {
+    
+    fileName = fileName.replaceAll( /(▼)[\w_]*/g, "" );
+    
     if( fileName.indexOf("║") != -1 ) {
         fileName = fromFileNamePath( fileName );
     }
