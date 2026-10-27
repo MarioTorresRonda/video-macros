@@ -185,6 +185,10 @@ export default function FileSearch() {
     }, [videos, mainFolder, uploadFolder, setInfoBody])
 
 	const {InfoFetching, fetchedData: infoFiles, infoError, setFetchedData: setInfoVideos } = useFetch(fetchInfoVideos, infoBody, { message: [] }, []);
+    if ( infoError ) {
+        console.error("infoError", infoError );
+    }
+    
     let allVideos = [...videosUpload, ...videoNames];
     allVideos = allVideos.filter( fileName => {
         return fileName.toUpperCase().indexOf( localSearch.toUpperCase() ) != -1
@@ -196,7 +200,7 @@ export default function FileSearch() {
         allVideos.forEach( ( fileName ) => {
             const videoName = fileName.substr(0, fileName.lastIndexOf(".") );                            
             const com = comVideos.findIndex( row => row.indexOf( videoName ) != -1 ) != -1;
-            allDiskSpace += infoFiles[fileName] ? ( Math.round( ( infoFiles[fileName].size / 1073741824 ) * 10 ) / 10 ) * (com ? 2 : 1 )  : 0;
+            allDiskSpace += infoFiles[videoName] ? ( Math.round( ( infoFiles[videoName].size / 1073741824 ) * 10 ) / 10 ) * (com ? 2 : 1 )  : 0;
         } );
     }
     allDiskSpace = allDiskSpace + "";

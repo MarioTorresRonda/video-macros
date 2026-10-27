@@ -35,12 +35,12 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
     
     const fileNameFormatted = selectedVideos.length > 0 ? toYoutubeName( selectedVideos[0] ) : "";
     
-    const fileName = selectedVideos[0] ? selectedVideos[0] : "";
-    const videoName = fileName.substr(0, fileName.lastIndexOf(".") );                            
-    const id = extractIdFromVideo( videoName );
+    const fileName = selectedVideos[0] ? selectedVideos[0] : "";                         
+    const id = extractIdFromVideo( fileName );
     const videoMerge = mergeVideos != null && Object.keys(mergeVideos).length > 0 && id != null ? mergeVideos[id] : null;
 
     if ( id != null && displayNameBody.id == null )  {
+        console.log( id );
         setDisplayNameBody( oldDisplayNameBody => {
             const newDisplayNameBody = {...oldDisplayNameBody};
             newDisplayNameBody.values = JSON.parse( getVideFormattedById(id).fields );
@@ -98,9 +98,13 @@ export default function VideoInfoPanel( { body, setBody, setSelectedVideos, disp
         }
     }
 
+    console.log( "videoMerge", videoMerge );
+
     let infoVideo = null;
     if ( infoFiles && selectedVideos[0] ) {
-        infoVideo = infoFiles[selectedVideos[0]]
+        
+        const videoName = selectedVideos[0].substr(0, selectedVideos[0].lastIndexOf(".") );  
+        infoVideo = infoFiles[videoName]
     }
 
     return <>

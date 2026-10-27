@@ -13,6 +13,9 @@ export default function ProcessRow({ name, progress }) {
             </>
             }
         </div>
+        <div className="text-white mt-auto">
+            { progress }
+        </div>
         <button className="hover:scale-110 transition-all duration-150">
             <FontAwesomeIcon className="text-red-400 text-xl " icon={faStop} />
         </button>

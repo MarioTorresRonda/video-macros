@@ -43,7 +43,12 @@ export async function GET(request) {
 }
 
 async function commandFFProbe( dirPath, fileName ) {
-    const exec = `ffprobe -v error -select_streams a -show_entries stream=index:stream_tags=title,language,handler_name -print_format json -show_format "${ path.join( dirPath, fileName ) }"`
-    const { stdout } = await execAsync( exec );
-    return JSON.parse( stdout );
+    let stdoutJSON;
+    try{
+        const exec = `ffprobe -v error -select_streams a -show_entries stream=index:stream_tags=title,language,handler_name -print_format json -show_format "${ path.join( dirPath, fileName ) }"`
+        stdoutJSON = JSON.parse( (await execAsync( exec )).stdout );
+    }catch(e) {
+        stdoutJSON = { message: "Invalid" + e };
+    }
+    return stdoutJSON;
 }

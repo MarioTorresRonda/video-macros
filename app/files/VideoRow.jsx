@@ -18,7 +18,8 @@ export default function VideoRow( { fileName, selectedVideos, setSelectedVideos,
             return newSelectedVideos;
         } )
     }
-
+    
+    const videoName = fileName.substr(0, fileName.lastIndexOf(".") );    
     let checked = false;
     selectedVideos.forEach( (videoName) =>  { 
         if ( videoName == fileName ) {  
@@ -33,7 +34,7 @@ export default function VideoRow( { fileName, selectedVideos, setSelectedVideos,
             <Checkbox id={fileName+"_S"} text="" checked={checked} onChange={onHandleSelectVideo} />
             <div className="flex flex-row gap-1 justify-between flex-1">
                 <div key={fileName} className="text-white self-center overflow-hidden flex-1"> { toYoutubeName( fileName ) } </div>
-                { infoFiles && infoFiles[fileName] && <div className="text-white self-center overflow-hidden"> { ( Math.round( ( infoFiles[fileName].size / 1073741824 ) * 10 ) / 10 ) * (com ? 2 : 1 ) }GB </div> }
+                { infoFiles && infoFiles[videoName] && <div className="text-white self-center overflow-hidden"> { ( Math.round( ( infoFiles[videoName].size / 1073741824 ) * 10 ) / 10 ) * (com ? 2 : 1 ) }GB </div> }
                 { merge && <div className="w-4 text-white self-center overflow-hidden"> <FontAwesomeIcon icon={faBook} /> </div> }
                 { formatted && <div className="w-4 text-white self-center overflow-hidden"> <FontAwesomeIcon icon={faIdCard} /> </div> }
                 { compressed && <div className="w-4 text-white self-center overflow-hidden"> <FontAwesomeIcon icon={faCompress} /> </div> }

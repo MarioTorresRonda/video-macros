@@ -39,7 +39,7 @@ export default function Server() {
                         <p className="text-white text-xl"> Comprimiendo: { fetchedData.compress != null  && fetchedData.compress.length } </p>
                         <div className="flex flex-col gap-1 text-left">
                             { fetchedData.compress != null && fetchedData.compress.map( (compress) => 
-                            <ProcessRow key={compress.fileName} name={compress.fileName} progress={compress.progress}/>
+                            <ProcessRow key={compress.fileName} name={compress.fileName} progress={compress.progress}/> 
                             )}
                         </div>
                         <p className="text-white text-xl"> Configurando: { fetchedData.configure != null  && fetchedData.configure.length } </p>
@@ -51,7 +51,7 @@ export default function Server() {
                         <p className="text-white text-xl"> Uniendo: { fetchedData.merge != null  && fetchedData.merge.length } </p>
                         <div className="flex flex-col gap-1 text-left">
                             { fetchedData.merge != null && fetchedData.merge.map( ( merge ) => 
-                            <ProcessRow key={conf.outputPath} name={conf.outputPath} progress={conf.progress}/>
+                            <ProcessRow key={merge.outputPath} name={merge.outputPath} progress={merge.progress}/>
                             )}
                         </div>
                     </div> }

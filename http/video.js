@@ -65,9 +65,15 @@ export async function fetchInfoVideos( params, body ) {
     const responses = await Promise.all( promises );
     responses.forEach( response => {
         response.message.forEach( (video, index) => {
-            video = { ...video.format, streams: video.streams };
-            let name = video.filename.substr( video.filename.lastIndexOf("/") + 1 );
-            InfoVideos[name] = video;            
+            if ( video.message ) { 
+                console.log( "error procesing video: " + video.message );  
+            }else{
+                video = { ...video.format, streams: video.streams };
+                const folderTrimIndex = video.filename.lastIndexOf("/") + 1;
+                const typeTrimIndex = video.filename.lastIndexOf(".")
+                let name = video.filename.substr( folderTrimIndex, typeTrimIndex - folderTrimIndex );
+                InfoVideos[name] = video;            
+            }
         });
     } )
 

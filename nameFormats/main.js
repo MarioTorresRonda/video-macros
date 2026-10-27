@@ -87,7 +87,7 @@ const Scrapborn = {
         bg: "images\\Scrapborn.png",
         texts: [ 
             canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 120 ),
-            canvasFieldsText( { x: 1920-350, y: 30, orientation: canvasTextOrientation.rightTop }, [6], 120),
+            canvasFieldsText( { x: 1920-490, y: 30, orientation: canvasTextOrientation.rightTop }, [6], 120),
             canvasCountText( { x: 1920-30, y: 30, orientation: canvasTextOrientation.rightTop }, 7, 120 ),
             canvasSimpleText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, "Programando", 120 )
         ],
@@ -128,7 +128,7 @@ const lol = {
         { type: types.block, char: " | " },
         { type: types.text, length: 3, width: 5 },
         { type: types.block, char: " | " },
-        { type: types.select, options: [ "Normal", "SoloQ", "FlexQ", "Ranked5s",  "ARAM", "ARAM CHAOS", "Arena", "Arena 3v3", "SCRIM" ], width: 15 },
+        { type: types.select, options: [ "Normal", "SoloQ", "FlexQ", "Ranked5s", "ARAM", "ARAM CHAOS", "Arena", "Arena 3v3", "SCRIM" ], width: 15 },
         { type: types.block, char: " | " },
         { type: types.text, length: 12, width: 15 },
         { type: types.block, char: " " },
@@ -227,6 +227,29 @@ const minecraftCobblemon = {
     }
 }
 
+const minecraftProminence2 = {
+    name: "MinecraftProminence2",
+    fields: [
+        { type: types.createDate, length: 8, width: 0 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.block, char: " Minecraft | Prominence 2", width: 31 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.text, length: 80, width: 61 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.block, char: " #", width: 2 },
+        { type: types.count, width: 2 },
+        { type: types.block, char: " | ", width: 1 },
+    ],
+    thumbnail: {
+        bg: "https://i.redd.it/cobbletowns-a-data-pack-that-adds-custom-pok%C3%A9mon-themed-v0-yg0p0ed3hx0d1.png?width=2880&format=png&auto=webp&s=c7616e67e29d623934cfd1d9ef8b2bc360417ece",
+        texts: [ 
+            canvasSimpleText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, "Minecraft Cobbleverse", 150),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 120 ) ,
+            canvasCountText( { x: 1920-30, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, 7, 120 )
+        ],
+    }
+}
+
 const wizardWithAGun = {
     name: "Wizard with a Gun",
     fields: [
@@ -273,14 +296,34 @@ const brotato = {
     fields: [
         { type: types.createDate, length: 8, width: 0 },
         { type: types.block, char: " | ", width: 1 },
-        { type: types.block, char: "Brotato ", width: 20 },
+        { type: types.block, char: "Brotato ", width: 10 },
         { type: types.block, char: " | ", width: 1 },
-        { type: types.text, length: 70, width: 67 },
+        { type: types.select, options: [ "Dificultad 1", "Dificultad 2", "Dificultad 3", "Dificultad 4", "Dificultad 5", "Pesadilla", ], width: 12 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.select, width: 12, options: [ "", "Anciano", "Aprendiz", "Artificiero", "Bebé", "Buzo", "Capitán", "Cazador", "Ciborg", "Cocinero", "Comerciante de armas", "Conductor veloz", "Criatura", "Críptido", "Curioso", "Demonio", "Doctor", "Druida", "Empresario", "Enano", "Estrella de la suerte", "Equilibrado", "Explorador", "Fantasma", "Fuerte", "Gladiador", "Glotón", "Glem", "Gritón", "Gánster", "Ingeniero", "Jack", "Lich", "Loco", "Luchador", "Mago", "Manco", "Masoquista", "Mecánico", "Multiusos", "Mutante", "Ogro", "Pacifista", "Pirata", "Rebelde", "Rey", "Romántico", "Sabor", "Salvaje", "Senderista", "Soldado", "Streamer", "Tecnomago", "Toro", "Una Mano", "Vagabundo", "Vampiro", "Versátil"] },
+        { type: types.block, char: " ", width: 1 },
+        { type: types.select, width: 12, options: [ "", "Anciano", "Aprendiz", "Artificiero", "Bebé", "Buzo", "Capitán", "Cazador", "Ciborg", "Cocinero", "Comerciante de armas", "Conductor veloz", "Criatura", "Críptido", "Curioso", "Demonio", "Doctor", "Druida", "Empresario", "Enano", "Estrella de la suerte", "Equilibrado", "Explorador", "Fantasma", "Fuerte", "Gladiador", "Glotón", "Glem", "Gritón", "Gánster", "Ingeniero", "Jack", "Lich", "Loco", "Luchador", "Mago", "Manco", "Masoquista", "Mecánico", "Multiusos", "Mutante", "Ogro", "Pacifista", "Pirata", "Rebelde", "Rey", "Romántico", "Sabor", "Salvaje", "Senderista", "Soldado", "Streamer", "Tecnomago", "Toro", "Una Mano", "Vagabundo", "Vampiro", "Versátil"] },
+        { type: types.block, char: " ", width: 1 },
+        { type: types.select, width: 12, options: [ "", "Anciano", "Aprendiz", "Artificiero", "Bebé", "Buzo", "Capitán", "Cazador", "Ciborg", "Cocinero", "Comerciante de armas", "Conductor veloz", "Criatura", "Críptido", "Curioso", "Demonio", "Doctor", "Druida", "Empresario", "Enano", "Estrella de la suerte", "Equilibrado", "Explorador", "Fantasma", "Fuerte", "Gladiador", "Glotón", "Glem", "Gritón", "Gánster", "Ingeniero", "Jack", "Lich", "Loco", "Luchador", "Mago", "Manco", "Masoquista", "Mecánico", "Multiusos", "Mutante", "Ogro", "Pacifista", "Pirata", "Rebelde", "Rey", "Romántico", "Sabor", "Salvaje", "Senderista", "Soldado", "Streamer", "Tecnomago", "Toro", "Una Mano", "Vagabundo", "Vampiro", "Versátil"] },
+        { type: types.block, char: " ", width: 1 },
+        { type: types.select, width: 12, options: [ "", "Anciano", "Aprendiz", "Artificiero", "Bebé", "Buzo", "Capitán", "Cazador", "Ciborg", "Cocinero", "Comerciante de armas", "Conductor veloz", "Criatura", "Críptido", "Curioso", "Demonio", "Doctor", "Druida", "Empresario", "Enano", "Estrella de la suerte", "Equilibrado", "Explorador", "Fantasma", "Fuerte", "Gladiador", "Glotón", "Glem", "Gritón", "Gánster", "Ingeniero", "Jack", "Lich", "Loco", "Luchador", "Mago", "Manco", "Masoquista", "Mecánico", "Multiusos", "Mutante", "Ogro", "Pacifista", "Pirata", "Rebelde", "Rey", "Romántico", "Sabor", "Salvaje", "Senderista", "Soldado", "Streamer", "Tecnomago", "Toro", "Una Mano", "Vagabundo", "Vampiro", "Versátil"] },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.block, char: " Oleada ", width: 10 },
+        { type: types.text, length: 3, width: 6 },
         { type: types.block, char: " | ", width: 1 },
         { type: types.block, char: " #", width: 2 },
         { type: types.count, width: 4 },
         { type: types.block, char: " | ", width: 1 },
-    ]
+    ],
+    thumbnail: {
+        bg: "images\\1358941.png",
+        texts: [ 
+            canvasFieldsText( { x: 1920-30, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, [2], 150),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 90 ),
+            canvasCountText( { x: 1920-30, y: 30, orientation: canvasTextOrientation.rightTop }, 18, 120 )
+        ],
+        videoTexts: []
+    }
 }
 
 const lolDemaciaRising = {
@@ -412,6 +455,28 @@ const cryptMaster = {
     }
 }
 
+const zeroParades = {
+    name: "Zero Parades",
+    fields: [
+        { type: types.createDate, length: 8, width: 0 },
+        { type: types.block, char: " Zero Parades ", width: 18 },
+        { type: types.block, char: " #", width: 2 },
+        { type: types.count, width: 4 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.text, length: 75, width: 75 },
+    ],
+    thumbnail: {
+        bg: "images\\21darkestdungeonb.webp",
+        texts: [
+            canvasFieldsText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, [1], 150),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 90 ),
+            canvasFieldsText( { x: 1920-300, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, [5], 120),
+            canvasCountText( { x: 1920-30, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, 6, 120 )
+        ],
+        videoTexts: []
+    }
+}
+
 const mierdiJuegosMultijugador = {
     name: "MierdiJuegos Multijugador",
     fields: [
@@ -437,6 +502,7 @@ export const nameFormatList = [
     minecraftSmpMarte,
     minecraftSkyblockHypixel,
     minecraftCobblemon,
+    minecraftProminence2,
     wizardWithAGun,
     megabonk,
     brotato,
@@ -448,6 +514,7 @@ export const nameFormatList = [
     REPO,
     darkestDungeon,
     cryptMaster,
+    zeroParades,
     mierdiJuegosMultijugador
 ]
 

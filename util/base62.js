@@ -33,6 +33,14 @@ export function extractIdFromVideo( file ) {
   }
 
   const confIndex = fileName.indexOf("▼");
-  const fileId = decodeBase62( fileName.substr( fileName.indexOf("›") + 1, confIndex != -1 ? confIndex : undefined ) );
+  const idIndex = fileName.indexOf("›") + 1;
+  
+  if ( idIndex == 0 ) {
+    return null;
+  }
+
+  const idBase62 = fileName.substr( idIndex, confIndex != -1 ? ( confIndex - idIndex  ) : undefined );
+  console.log( idBase62 )
+  const fileId = decodeBase62( idBase62 );
   return fileId;
 }
