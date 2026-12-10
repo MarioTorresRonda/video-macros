@@ -6,7 +6,7 @@ import path from "path";
 const fs = require('fs');
 
 export async function GET(request) {
-  
+
     const searchParams = request.nextUrl.searchParams;
 
     const dirPath = searchParams.get('dirPath');
@@ -49,15 +49,5 @@ export async function GET(request) {
         return NextResponse.json(e, { status: 422 });
     }
 
-    let oldFiles = fs.readFileSync('./public/oldVideos.data', { encoding: 'utf8', flag: 'r' });
-    oldFiles = oldFiles.split("\n");
-
-    const index = oldFiles.map( file => file.substr(0, file.indexOf("■") == -1 ? file.length : file.indexOf("■") ) ).findIndex( (oldFile) => oldFile == fromFileNamePath(oldFileName) );
-    if ( index != -1 ) {
-        const oldFormat = oldFiles[index].substr( oldFiles[index].indexOf("■") + 1,  oldFiles[index].length - ( oldFiles[index].indexOf("■") + 1 ) )
-        oldFiles[index] = `${fromFileNamePath(fileName)}■${oldFormat}`;
-    }
-    fs.writeFileSync( './public/oldVideos.data', oldFiles.join("\n") );
-        
     return NextResponse.json({ message : "file renamed" }, { status: 200 });
 }

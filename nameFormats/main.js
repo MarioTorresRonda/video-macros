@@ -444,12 +444,12 @@ const cryptMaster = {
         { type: types.text, length: 75, width: 65 },
     ],
     thumbnail: {
-        bg: "images\\21darkestdungeonb.webp",
+        bg: "images\\cryptmaster.webp",
         texts: [
             canvasFieldsText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, [1], 150),
-            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "No talking", 90 ),
-            canvasFieldsText( { x: 1920-300, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, [5], 120),
-            canvasCountText( { x: 1920-30, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, 6, 120 )
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "Gameplay", 90 ),
+            canvasFieldsText( { x: 1920-300, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, [2], 120),
+            canvasCountText( { x: 1920-30, y: 1080-30, orientation: canvasTextOrientation.rightBottom }, 3, 120 )
         ],
         videoTexts: []
     }
@@ -477,13 +477,35 @@ const zeroParades = {
     }
 }
 
+const dontSTarve = {
+    name: "Dont Starve Together",
+    fields: [
+        { type: types.createDate, length: 8, width: 0 },
+        { type: types.block, char: " Dont Starve Together ", width: 28 },
+        { type: types.block, char: " #", width: 2 },
+        { type: types.count, width: 4 },
+        { type: types.block, char: " | ", width: 1 },
+        { type: types.text, length: 75, width: 67 },
+    ],
+    thumbnail: {
+        bg: "https://clan.akamai.steamstatic.com/images/6835324/7d8af81023ac623f736cadd556bea01c7a75e12b_400x225.png",
+        texts: [
+            canvasFieldsText( { x: 30, y: 30, orientation: canvasTextOrientation.leftTop }, [1], 120),
+            canvasConditionText( { x: 30, y: 1080-30, orientation: canvasTextOrientation.leftBottom }, "isCom", "COM", "GAMEPLAY", 90 ),
+            canvasCountText( { x: 1920-30, y: 30, orientation: canvasTextOrientation.rightTop }, 3, 100 )
+        ],
+        videoTexts: []
+    }
+}
+
+
 const mierdiJuegosMultijugador = {
     name: "MierdiJuegos Multijugador",
     fields: [
         { type: types.createDate, length: 8, width: 0 },
         { type: types.block, char: " Juegos Random Multijugador ", width: 40 },
         { type: types.block, char: " | ", width: 1 },
-        { type: types.select, options: [ "Supper Battle Golf", "Barony" ], width: 20 },
+        { type: types.select, options: [ "Supper Battle Golf", "Barony", "Lethal Company", "Gartic phone" ], width: 20 },
         { type: types.block, char: " | ", width: 1 },
         { type: types.text, length: 69, width: 48 },
     ]
@@ -515,6 +537,7 @@ export const nameFormatList = [
     darkestDungeon,
     cryptMaster,
     zeroParades,
+    dontSTarve,
     mierdiJuegosMultijugador
 ]
 

@@ -1,15 +1,14 @@
 import { fromString, videoFileType } from "@/lib/utils/videoFileType";
-import { openDB, readDB } from "@/util/sqliteUtils";
+import { openDB, readDB, getOldVideos } from "@/util/sqliteUtils";
 import { NextResponse } from "next/server";
 const fs = require('fs');
 const path = require('path');
 const { platform } = require('node:process');
 
 export async function GET(request) {
-    
-    let oldFiles = fs.readFileSync('./public/oldVideos.data', { encoding: 'utf8', flag: 'r' });
-    oldFiles = oldFiles.split("\n");
-    oldFiles = oldFiles.map( oldFile => oldFile.replace("\r", "") )
+
+    const db = await openDB();
+    let oldFiles = await getOldVideos(db);
 
     const searchParams = request.nextUrl.searchParams;
 

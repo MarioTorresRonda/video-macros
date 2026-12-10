@@ -1,14 +1,14 @@
 import { fromString, videoFileType } from "@/lib/utils/videoFileType";
 import { fromFileNamePath } from "@/nameFormats/main";
 import { decodeBase62, encodeBase62 } from "@/util/base62";
-import { openDB, readDB } from "@/util/sqliteUtils";
+import { openDB, readDB, updateVideoFormat, getVideoById } from "@/util/sqliteUtils";
 import { NextResponse } from "next/server";
 const fs = require('fs');
 const path = require('path');
 const { platform } = require('node:process');
 
 export async function GET(request) {
-  
+
     const searchParams = request.nextUrl.searchParams;
 
     const dirPath = searchParams.get('dirPath');
@@ -48,13 +48,13 @@ export async function GET(request) {
         id = result[0]["max(id)"] ? Number( result[0]["max(id)"] ) + 1 : 0;
         console.log( "video without id in fileName");
     }
-    
+
     newFileName = `${newName}›${encodeBase62(id)}${newType}`
 
-    const result = await readDB( db, `SELECT id FROM videos where id = ${id};`)
-    if ( result.length == 1 ) {
+    const existingVideo = await getVideoById(db, id);
+    if ( existingVideo ) {
         console.log( "Updated video data");
-        await db.exec(`UPDATE videos SET format = '${formatName}', fields = '${jsonFields}', fullName = '${newFileName}' where id = '${id}' `)
+        await updateVideoFormat(db, id, formatName, newFileName);
     }else{
         const query = `INSERT INTO videos (id, format, fields, fullName) VALUES ( '${id}', '${formatName}', '${jsonFields}', '${newFileName}' )`
         console.log( "Inserted video data: " + query);
@@ -67,16 +67,5 @@ export async function GET(request) {
         return NextResponse.json(e, { status: 422 });
     }
 
-    let oldFiles = fs.readFileSync('./public/oldVideos.data', { encoding: 'utf8', flag: 'r' });
-    oldFiles = oldFiles.split("\n");
-
-    const index = oldFiles.map( file => file.substr(0, file.indexOf("■") == -1 ? file.length : file.indexOf("■") ) ).findIndex( (oldFile) => oldFile == fromFileNamePath(oldFileName) );
-    if ( index != -1 ) {
-        oldFiles[index] = `${fromFileNamePath(newFileName)}■${formatName}`;
-    }else{
-        oldFiles.push( `${fromFileNamePath(newFileName)}■${formatName}`  )
-    }
-    fs.writeFileSync( './public/oldVideos.data', oldFiles.join("\n") );
-        
     return NextResponse.json({ message : "file renamed" }, { status: 200 });
 }
