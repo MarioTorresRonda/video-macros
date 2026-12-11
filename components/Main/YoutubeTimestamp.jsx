@@ -3,11 +3,13 @@
 import { useFetch } from "@/hooks/useFetch";
 import {readOptions, updateOptions} from "@/http/options";
 import {OptionContext} from "@/store/option-context";
+import { faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {useContext, useEffect, useRef, useState} from "react";
 
 export default function YoutubeTimestamp() {
-	
-  	const dialog = useRef();
+
+	const dialog = useRef();
 	const [videoURL, setVideoURL] = useState("")
 	const [timestamps, setTimestamps] = useState("")
 
@@ -24,7 +26,7 @@ export default function YoutubeTimestamp() {
 			const fromChapter = chapters[index];
 			const toChapter = index + 1 < chapters.length ? chapters[index+1] : { time: "inf" };
 			command += `yt-dlp --cookies /youtube/www.youtube.com_cookies.txt --js-runtimes node --remote-components ejs:github --download-sections "*${fromChapter.time}-${toChapter.time}" -o "%(title)s_${index+1}_${fromChapter.info}.%(ext)s" ${videoURL} ${ index + 1 < chapters.length ? "\n" : ""} `
-			
+
 		}
 	}catch(e) {
 		command= e.message;
@@ -32,12 +34,13 @@ export default function YoutubeTimestamp() {
 
 
 	return (<>
-		<div className="absolute top-2 left-77">
+		<div className="absolute top-2 left-62">
 			<button
-					className="bg-blue-900 px-4 focus:border-blue-700 border-blue-800 outline-none text-white rounded-lg border-2 transition-colors duration-100 border-solid "
+					className="bg-red-600 px-3 focus:border-red-400 border-red-500 outline-none text-white rounded-lg border-2 transition-colors duration-100 border-solid hover:bg-red-500"
 					onClick={() => { dialog.current.showModal() }}
+					aria-label="Youtube Timestamps"
 			>
-				Youtube Timestamps
+				<FontAwesomeIcon className={`text-lg `} icon={faYoutube} />
 			</button>
 		</div>
 		<dialog className="fixed inset-0 size-auto max-h-none max-w-none overflow-y-auto bg-transparent backdrop:bg-transparent" id="modal" ref={dialog}>
@@ -76,14 +79,14 @@ export default function YoutubeTimestamp() {
 						/>
 					</div>
 					<div className="absolute top-2 right-2">
-						<button 
+						<button
 							onClick={() => { dialog.current.close() }}
 							className="mt-3 inline-flex w-full justify-center rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring inset-ring-white/5 hover:bg-white/20 sm:mt-0 sm:w-auto"> X </button>
 					</div>
 				</div>
 			</div>
-			
-		</dialog>		
+
+		</dialog>
 	</>
 	);
 }

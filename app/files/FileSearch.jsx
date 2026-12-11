@@ -2,6 +2,7 @@
 
 import { useFetch } from "@/hooks/useFetch";
 import { fetchInfoVideos, fetchMergeVideos, fetchVideos, renameVideo } from "@/http/video";
+import { readNameFormatCounts } from "@/http/nameFormats";
 import { videoFileType } from "@/lib/utils/videoFileType";
 import { useContext, useEffect, useState } from "react";
 import VideoRow from "./VideoRow";
@@ -127,6 +128,7 @@ export default function FileSearch() {
     
 	const {isFetching, fetchedData: videos, error, setFetchedData: setVideos} = useFetch(fetchVideos, body, { message: [] }, []);
 	const {mergeFetching, fetchedData: mergeFiles, mergeError, setFetchedData: setMergeVideos } = useFetch(fetchMergeVideos, null, { message: [] }, []);
+    const {isFetching: countsFetching, fetchedData: countsData } = useFetch(readNameFormatCounts, null, {}, []);
     const isResponseValid = videos.message.length != 0 && videos.message.videos != null;
 
     const [infoBody, setInfoBody] = useState( { 
@@ -151,6 +153,13 @@ export default function FileSearch() {
         formatCount[formatName]= !formatCount[formatName] ? 1 : formatCount[formatName] + 1
         oldVideoObj[ fromFileNamePath(fileName) ] = { formatName };
     })
+
+    // Add counts from the count table (delta values)
+    if (countsData && countsData.counts) {
+        Object.entries(countsData.counts).forEach(([formatName, delta]) => {
+            formatCount[formatName] = (formatCount[formatName] || 0) + delta;
+        });
+    }
 
     function getVideFormatted( fileName ) {
         const videoName = fileName.substr(0, fileName.lastIndexOf(".") );                            

@@ -3,11 +3,13 @@
 import { useFetch } from "@/hooks/useFetch";
 import {readOptions, updateOptions} from "@/http/options";
 import {OptionContext} from "@/store/option-context";
+import { faCog } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {useContext, useEffect, useRef, useState} from "react";
 
 export default function Options() {
-	
-  	const dialog = useRef();
+
+	const dialog = useRef();
 	const {mainFolder, formattedFolder, uploadFolder, init, setMainFolder, setFormattedFolder, setUploadFolder} = useContext(OptionContext);
     const [body, setBody] = useState({})
 
@@ -32,10 +34,11 @@ export default function Options() {
 	return (<>
 		<div className="absolute top-2 left-46">
 			<button
-					className="bg-blue-900 px-4 focus:border-blue-700 border-blue-800 outline-none text-white rounded-lg border-2 transition-colors duration-100 border-solid "
+					className="bg-blue-900 px-3 focus:border-blue-700 border-blue-800 outline-none text-white rounded-lg border-2 transition-colors duration-100 border-solid hover:bg-blue-800"
 					onClick={() => { dialog.current.showModal() }}
+					aria-label="Opciones"
 			>
-				Opciones
+				<FontAwesomeIcon className={`text-lg`} icon={faCog} />
 			</button>
 		</div>
 		<dialog className="fixed inset-0 size-auto max-h-none max-w-none overflow-y-auto bg-transparent backdrop:bg-transparent" id="modal" ref={dialog}>
@@ -74,14 +77,14 @@ export default function Options() {
 						</button>
 					</div>
 					<div className="absolute top-2 right-2">
-						<button 
+						<button
 							onClick={() => { dialog.current.close() }}
 							className="mt-3 inline-flex w-full justify-center rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white inset-ring inset-ring-white/5 hover:bg-white/20 sm:mt-0 sm:w-auto"> X </button>
 					</div>
 				</div>
 			</div>
-			
-		</dialog>		
+
+		</dialog>
 	</>
 	);
 }
