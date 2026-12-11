@@ -1,6 +1,6 @@
 import { apiCall} from "./main";
 
-const serverIP = "http://localhost:5000"
+const serverIP = "http://192.168.1.5:5000"
 
 
 export async function readStatus( params, body ) {
